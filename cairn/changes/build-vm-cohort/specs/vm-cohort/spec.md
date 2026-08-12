@@ -30,6 +30,27 @@ r[vm_cohort.source_revision.moving]
 - WHEN source validation runs
 - THEN stable publication fails
 
+### Requirement: Product-neutral extraction boundary
+r[vm_cohort.extraction_boundary] VM Cohort MUST own only the product-neutral checkpoint, immutable-base, private-overlay, common KVM restore, and conformance mechanisms adapted from reviewed source.
+
+#### Scenario: Shared mechanism passes
+r[vm_cohort.extraction_boundary.shared]
+- GIVEN reviewed ChaosControl checkpoint and overlay source artifacts
+- WHEN the extraction boundary is validated
+- THEN the shared API contains only product-neutral checkpoint, overlay, KVM effect, observation, and error types
+
+#### Scenario: Consumer policy leakage fails
+r[vm_cohort.extraction_boundary.leak]
+- GIVEN a shared API that exposes ChaosControl fault, scheduler, assertion, coverage, exploration, or replay types
+- WHEN dependency-boundary validation runs
+- THEN stable publication fails before a consumer can depend on that API
+
+#### Scenario: Effect implementation stays outside the core
+r[vm_cohort.extraction_boundary.shell]
+- GIVEN an extracted memory, disk, device, or KVM operation
+- WHEN dependency-direction validation runs
+- THEN host implementation remains in the imperative shell and the core contains only deterministic plans and observations
+
 ### Requirement: Complete checkpoint admission
 r[vm_cohort.checkpoint_admission] A golden checkpoint MUST bind architecture, VCPU, memory, kernel, guest image, device, disk, runtime, adapter, and profile identities.
 
@@ -65,6 +86,33 @@ r[vm_cohort.checkpoint_retention.consumed]
 - GIVEN an observation that the base was consumed, changed, or replaced
 - WHEN another cohort is requested
 - THEN the core denies the request until a new checkpoint is admitted
+
+### Requirement: Immutable effective checkpoint bases
+r[vm_cohort.effective_bases] An admitted golden checkpoint MUST bind one immutable effective memory base and one immutable effective disk base, and clone creation MUST NOT copy either complete base per clone.
+
+#### Scenario: Initialized state becomes the base
+r[vm_cohort.effective_bases.initialized]
+- GIVEN a source checkpoint with memory or disk changes produced during initialization
+- WHEN the checkpoint becomes an admitted golden checkpoint
+- THEN those changes belong to the immutable effective bases and not to each clone-private overlay
+
+#### Scenario: Clones share only immutable bases
+r[vm_cohort.effective_bases.shared]
+- GIVEN two clones from one admitted golden checkpoint
+- WHEN their storage and memory surfaces are prepared
+- THEN both bind the same immutable base identities and distinct private overlay identities
+
+#### Scenario: Clone writes diverge
+r[vm_cohort.effective_bases.diverge]
+- GIVEN two prepared clones that share admitted immutable bases
+- WHEN each clone writes different bytes to the same logical page
+- THEN each clone reads its own bytes and the effective bases remain unchanged
+
+#### Scenario: Complete per-clone copy fails
+r[vm_cohort.effective_bases.full_copy]
+- GIVEN an adapter that allocates a complete private copy of an admitted base for every clone
+- WHEN resource and conformance validation runs
+- THEN the adapter is rejected for the retained-base profile
 
 ### Requirement: Independent clone surfaces
 r[vm_cohort.clone_isolation] Every clone plan MUST assign distinct mutable memory, disk, device, endpoint, output, and lifecycle identities.
@@ -275,6 +323,33 @@ r[vm_cohort.conformance.negative]
 - GIVEN an adapter that shares mutable state, accepts drift, leaks resources, or misbinds observations
 - WHEN the conformance suite runs
 - THEN at least one named negative fixture fails the adapter
+
+### Requirement: ChaosControl migration boundary
+r[vm_cohort.chaoscontrol_migration] The supported ChaosControl cohort path MUST consume an immutable published VM Cohort revision for shared mechanics while ChaosControl retains deterministic fault, scheduler, assertion, coverage, exploration, and replay authority.
+
+#### Scenario: Shared path preserves behavior
+r[vm_cohort.chaoscontrol_migration.parity]
+- GIVEN the reviewed legacy ChaosControl mechanism and the VM Cohort-backed adapter
+- WHEN both run the bounded migration corpus
+- THEN their accepted reads, writes, snapshots, restores, divergence, and error classes agree
+
+#### Scenario: ChaosControl policy remains outside
+r[vm_cohort.chaoscontrol_migration.authority]
+- GIVEN a ChaosControl fault or replay operation over a VM Cohort-backed clone
+- WHEN the operation is planned and observed
+- THEN ChaosControl owns its policy and evidence while VM Cohort reports only shared mechanism facts
+
+#### Scenario: Legacy duplicate cannot become the supported path
+r[vm_cohort.chaoscontrol_migration.legacy]
+- GIVEN passing parity, conformance, and KVM smoke evidence for the shared path
+- WHEN ChaosControl selects its supported cohort implementation
+- THEN the duplicated legacy mechanism is removed or retained only as explicit diagnostic rollback code
+
+#### Scenario: Unpinned consumer fails
+r[vm_cohort.chaoscontrol_migration.unpinned]
+- GIVEN a ChaosControl dependency on a moving or mismatched VM Cohort revision
+- WHEN migration validation runs
+- THEN supported consumer publication fails
 
 ### Requirement: Independent consumer pilots
 r[vm_cohort.consumer_pilots] ChaosControl and one independent fixture or runtime adapter MUST pass conformance before stable publication.

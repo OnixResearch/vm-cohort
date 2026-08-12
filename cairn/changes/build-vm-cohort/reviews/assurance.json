@@ -5,32 +5,32 @@
   "reviewed_inputs": [
     {
       "path": "proposal.md",
-      "hash": "ccb4f4520c76c5851911ee054362a4a1edacde82da79fcbc7638ec2b9e59e4dd"
+      "hash": "3431c36dd5bf987589bd824880ae8fd2d22d5d088c74ad65f758b174fef6bf09"
     },
     {
       "path": "specs/vm-cohort/spec.md",
-      "hash": "677983c15f10a1377daa7966676b1437ceacdae3da2c41a0aca1bb1cdd9161fb"
+      "hash": "0a0a496165446402da57770cc994d62b55afc4d935bdff79cd6adaba42f15905"
     },
     {
       "path": "design.md",
-      "hash": "348c322801da339d6aefc6748baabadad2fd8dd185f594943f25c35766b3976c"
+      "hash": "4d55cf9724fe5cca98d709983e8b14a4cd0936a2f92606f93f6e7bf0a1006da6"
     },
     {
       "path": "risk.md",
-      "hash": "cadf2962d4fd821eaa058bd6830b3cdfb8db9c25d6e2216fa92779987c540c52"
+      "hash": "ffbfd59375ececbf40b52c6bc8b4fad9a6ca6d9c8d99d970e46e6657d4102ac3"
     },
     {
       "path": "tasks.md",
-      "hash": "ad0ec089c0bd733dc9aa462b5d3ecaa896f7dbfdfb6a9968b7b9cf778556192f"
+      "hash": "c001ed641b9f7f2228407d34c5a94edbec3f4a4c0d8200ab9a06080f3f622c42"
     },
     {
       "path": "verification.md",
-      "hash": "483f019e38a69ce4c48efc8c1f0def523ed95b9b8bd6f3fa2d291945ff129ea7"
+      "hash": "3f78e21d143c06beb7cdf8fbce1725319e0469598984e5d0da43735f48769c10"
     }
   ],
   "reviewer": {
-    "source": "manual",
-    "id": "onix-vm-cohort-plan-review"
+    "source": "agentic",
+    "id": "pi-vm-cohort-extraction-plan-review"
   },
   "findings": []
 }
