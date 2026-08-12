@@ -1,0 +1,36 @@
+{
+  "schema_version": "cairn.semantic-review.review-receipt.v1",
+  "review_kind": "plan",
+  "decision": "approved",
+  "reviewed_inputs": [
+    {
+      "path": "proposal.md",
+      "hash": "ccb4f4520c76c5851911ee054362a4a1edacde82da79fcbc7638ec2b9e59e4dd"
+    },
+    {
+      "path": "specs/vm-cohort/spec.md",
+      "hash": "677983c15f10a1377daa7966676b1437ceacdae3da2c41a0aca1bb1cdd9161fb"
+    },
+    {
+      "path": "design.md",
+      "hash": "348c322801da339d6aefc6748baabadad2fd8dd185f594943f25c35766b3976c"
+    },
+    {
+      "path": "risk.md",
+      "hash": "cadf2962d4fd821eaa058bd6830b3cdfb8db9c25d6e2216fa92779987c540c52"
+    },
+    {
+      "path": "tasks.md",
+      "hash": "ad0ec089c0bd733dc9aa462b5d3ecaa896f7dbfdfb6a9968b7b9cf778556192f"
+    },
+    {
+      "path": "verification.md",
+      "hash": "483f019e38a69ce4c48efc8c1f0def523ed95b9b8bd6f3fa2d291945ff129ea7"
+    }
+  ],
+  "reviewer": {
+    "source": "manual",
+    "id": "onix-vm-cohort-plan-review"
+  },
+  "findings": []
+}
