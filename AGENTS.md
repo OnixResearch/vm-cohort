@@ -33,6 +33,6 @@ Run workspace, all-target, and compatible all-feature positive and negative chec
 
 ## Lifecycle and version control
 
-Use `cairn/` for accepted specs, active changes, and archives. Write normative EARS requirements with positive and negative scenarios.
+Use `.cairn/` for accepted specs, active changes, and archives. Write normative EARS requirements with positive and negative scenarios.
 
 Use `jj` for version control. Do not open pull requests or force-push.
